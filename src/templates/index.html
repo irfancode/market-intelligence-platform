@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Intelligence Platform</title>
+<link rel="stylesheet" href="/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">▌</span>
+      <span class="brand-name">MARKET<span class="brand-accent">INTEL</span></span>
+      <span class="brand-version">v0.1</span>
+    </div>
+    <div class="nav-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="globalSearch" placeholder="Search any symbol, company, sector, or event..." spellcheck="false">
+    </div>
+    <div class="nav-status">
+      <div class="status-indicator" id="statusIndicator"></div>
+      <span id="connectionStatus">Connecting...</span>
+      <span class="status-sep">|</span>
+      <span id="marketClock">--:--:--</span>
+    </div>
+  </nav>
+
+  <div class="market-ticker" id="marketTicker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-loading">Loading market data...</span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">MARKETS</div>
+        <a class="sidebar-item active" data-view="dashboard" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a class="sidebar-item" data-view="heatmap" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          Heat Map
+        </a>
+        <a class="sidebar-item" data-view="sectors" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Sectors
+        </a>
+        <a class="sidebar-item" data-view="macro" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Macro
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">WATCHLISTS</div>
+        <a class="sidebar-item" data-view="watchlist" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Favorites
+        </a>
+        <a class="sidebar-item" data-view="portfolio" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Portfolio
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">INTELLIGENCE</div>
+        <a class="sidebar-item" data-view="briefing" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          AI Briefing
+        </a>
+        <a class="sidebar-item" data-view="news" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          News
+        </a>
+        <a class="sidebar-item" data-view="calendar" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Calendar
+        </a>
+      </div>
+      <div class="sidebar-section settings-section">
+        <a class="sidebar-item" data-view="settings" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </div>
+    </aside>
+
+    <main class="content" id="mainContent">
+      <div class="view active" id="view-dashboard">
+        <div class="dashboard-grid">
+          <div class="card card-full briefing-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="ai-badge">AI</span>
+                Market Briefing
+              </div>
+              <span class="card-time" id="briefingTime">Updating...</span>
+            </div>
+            <div class="card-body briefing-body" id="briefingBody">
+              <div class="loading-spinner"></div>
+              <p class="loading-text">Loading AI market intelligence...</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Major Indices</div>
+            </div>
+            <div class="card-body" id="indicesBody">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Biggest Movers</div>
+            </div>
+            <div class="card-body" id="moversBody">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Sector Performance</div>
+            </div>
+            <div class="card-body" id="sectorsBody">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Market Breadth</div>
+            </div>
+            <div class="card-body" id="breadthBody">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="ai-badge">AI</span>
+                Why Markets Moved
+              </div>
+            </div>
+            <div class="card-body" id="whyMovedBody">
+              <div class="explanation-placeholder">
+                <p>Select an asset below to see an AI-powered explanation of its price movement, including catalysts, first-order effects, and related events.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-heatmap">
+        <div class="view-header">
+          <h2>Global Market Heat Map</h2>
+          <div class="view-controls">
+            <button class="btn btn-sm active" data-heatmap="us">US</button>
+            <button class="btn btn-sm" data-heatmap="global">Global</button>
+            <button class="btn btn-sm" data-heatmap="sector">Sector</button>
+          </div>
+        </div>
+        <div class="heatmap-container" id="heatmapContainer">
+          <div class="heatmap-placeholder">
+            <p>Heat map visualization loading... Data refreshes every 5 seconds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-sectors">
+        <div class="view-header">
+          <h2>Sector Rotation & Performance</h2>
+        </div>
+        <div class="sector-grid" id="sectorGrid">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-macro">
+        <div class="view-header">
+          <h2>Macroeconomic Intelligence</h2>
+        </div>
+        <div class="macro-grid" id="macroGrid">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Key Indicators</div></div>
+            <div class="card-body" id="macroIndicators">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+          <div class="card card-full">
+            <div class="card-header"><div class="card-title">Central Bank Rates</div></div>
+            <div class="card-body" id="centralBankRates">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-news">
+        <div class="view-header">
+          <h2>Market Intelligence Feed</h2>
+          <div class="view-controls">
+            <button class="btn btn-sm active" data-news="all">All</button>
+            <button class="btn btn-sm" data-news="breaking">Breaking</button>
+            <button class="btn btn-sm" data-news="earnings">Earnings</button>
+            <button class="btn btn-sm" data-news="macro">Macro</button>
+          </div>
+        </div>
+        <div class="news-feed" id="newsFeed">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-briefing">
+        <div class="view-header">
+          <h2>AI Daily Briefing</h2>
+          <button class="btn btn-sm" id="refreshBriefing">↻ Refresh</button>
+        </div>
+        <div class="briefing-full" id="briefingFull">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-watchlist">
+        <div class="view-header">
+          <h2>Watchlist</h2>
+          <button class="btn btn-sm" id="addWatchlistBtn">+ New List</button>
+        </div>
+        <div class="watchlist-container" id="watchlistContainer">
+          <div class="empty-state">
+            <p>No watchlists yet. Create one to start tracking your favorite assets.</p>
+            <button class="btn" onclick="createWatchlist()">Create Watchlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-portfolio">
+        <div class="view-header">
+          <h2>Portfolio Intelligence</h2>
+          <button class="btn btn-sm">+ Add Holding</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid">
+          <div class="empty-state">
+            <p>No portfolio data. Track your holdings to get AI-powered portfolio insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-calendar">
+        <div class="view-header">
+          <h2>Economic & Earnings Calendar</h2>
+        </div>
+        <div class="calendar-tabs">
+          <button class="btn btn-sm active" data-cal="economic">Economic</button>
+          <button class="btn btn-sm" data-cal="earnings">Earnings</button>
+          <button class="btn btn-sm" data-cal="centralbank">Central Bank</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-settings">
+        <div class="view-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="settings-grid" id="settingsGrid">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Data Sources</div></div>
+            <div class="card-body" id="settingsDataSources">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">AI Configuration</div></div>
+            <div class="card-body" id="settingsAI">
+              <div class="loading-spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.{
+    .name = .market_intel,
+    .version = "0.1.0",
+    .fingerprint = 0x4da1af7998074eee,
+    .paths = .{
+        "src",
+        "data",
+        "migrations",
+        "docs",
+    },
+    .dependencies = .{},
+}
